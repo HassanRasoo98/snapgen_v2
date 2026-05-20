@@ -1,0 +1,14 @@
+services:
+  snapgen-api:
+    build: .
+    container_name: snapgen-api
+    restart: unless-stopped
+    ports:
+      - "8020:8000"
+    env_file:
+      - .env
+    volumes:
+      - snapgen_storage:/app/storage
+
+volumes:
+  snapgen_storage:
